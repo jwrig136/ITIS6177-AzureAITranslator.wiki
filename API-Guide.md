@@ -10,7 +10,7 @@ No authentication is needed.
 
 ## Language
 ### **URL**: `/languages`
-- **Description**: Returns available languages for the Translate operation of Text Translation.
+- **Description**: Returns the set of languages currently supported by the translation methods.
 - **Method**: `GET`
 - **Parameters**: None
 
@@ -30,6 +30,14 @@ No authentication is needed.
     } 
 }
 ```
+
+- **Properties**:
+
+```name```: Display name of the language in the locale requested via Accept-Language header.
+
+```nativeName```: Display name of the language in the locale native for this language.
+
+```dir```: Directionality, which is rtl for right-to-left languages or ltr for left-to-right languages.
 
 [View all languages supported](https://github.com/jwrig136/ITIS6177-AzureAITranslator/wiki/Languages-Supported)
 
