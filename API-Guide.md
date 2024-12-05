@@ -75,6 +75,17 @@ No authentication is needed.
 ]
 ```
 
+- **Properties**:
+
+```language```: Code of the detected language.
+
+```score```: A float value indicating the confidence in the result. The score is between zero and one and a low score indicates a low confidence.
+
+```isTranslationSupported```: A boolean value that is true if the detected language is one of the languages supported for text translation.
+
+```isTransliterationSupported```: A boolean value that is true if the detected language is one of the languages supported for transliteration.
+
+
 ### **URL**: `/translate`
 - **Description**: Translate specified source language text into the target language text.
 - **Method**: `POST`
@@ -122,6 +133,22 @@ No authentication is needed.
     }
 ]
 ```
+
+- **Properties**:
+
+```detectedLanguage```: An object describing the detected language through the following properties:
+
+```language```: A string representing the code of the detected language.
+
+```score```: A float value indicating the confidence in the result. The score is between zero and one and a low score indicates a low confidence.
+
+The ```detectedLanguage``` property is only present in the result object when language autodetection is requested.
+
+```translations```: An array of translation results. The size of the array matches the number of target languages specified through the to query parameter. Each element in the array includes:
+
+- ```to```: A string representing the language code of the target language.
+
+- ```text```: A string giving the translated text.
 
 ## Dictionary
 ### **URL**: `/dictionary/lookup`
@@ -247,6 +274,20 @@ No authentication is needed.
     }
 ]
 ```
+
+- **Properties**:
+
+```normalizedSource```: A string giving the normalized form of the source term. For example, if the request is JOHN, the normalized form is john. The content of this field becomes the input to.
+
+```displaySource```: A string giving the source term in a form best suited for end-user display. For example, if the input is JOHN, the display form reflects the usual spelling of the name: John.
+
+```translations```: A list of translations for the source term. Each element of the list is an object with the following properties:
+
+```normalizedTarget```: A string giving the normalized form of this term in the target language. This value should be used as input to.
+
+```displayTarget```: A string giving the term in the target language and in a form best suited for end-user display. Generally, this property only differs from the normalizedTarget in terms of capitalization. For example, a proper noun like Juan has normalizedTarget = "juan" and displayTarget = "Juan".
+
+```posTag```: A string associating this term with a part-of-speech tag.
 
 ## Error Handling
 
