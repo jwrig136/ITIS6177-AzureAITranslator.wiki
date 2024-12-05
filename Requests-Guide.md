@@ -5,6 +5,9 @@ Swagger UI: http://68.183.139.171:3000/docs
 
 **Note**: Example requests and responses are best suited for Postman
 
+## Authentication
+No authentication is needed.
+
 ## Language
 ### **URL**: `/languages`
 - **Description**: Returns available languages for the Translate operation of Text Translation.
@@ -64,10 +67,9 @@ Swagger UI: http://68.183.139.171:3000/docs
 ]
 ```
 
-### 3. Translate Text
-- **URL**: `/translate`
-- **Method**: `POST`
+### **URL**: `/translate`
 - **Description**: Translate specified source language text into the target language text.
+- **Method**: `POST`
 - **Parameters**:
 
 | Parameter | Type | Description |Required? |
@@ -81,58 +83,162 @@ Swagger UI: http://68.183.139.171:3000/docs
 
 | Key           | Value  | Language           |
 |---------------|--------|--------------------|
-| `fromLanguage`| 'en'   | English            |
-| `toLanguage`  | 'es,sv`| Spanish & Swedish  |
+| `toLanguage`  | `en,sv`| English & Swedish  |
 
  
 - **Body** (raw JSON):
 ```json
 {
-"text":"how are you"
+"text":"Hola mi amor"
+}
+```
+
+**Example Response:**
+```json
+[
+    {
+        "detectedLanguage": {
+            "language": "es",
+            "score": 1
+        },
+        "translations": [
+            {
+                "text": "Hello, my love",
+                "to": "en"
+            },
+            {
+                "text": "Hej älskling",
+                "to": "sv"
+            }
+       ]
+    }
+]
+```
+
+## Dictionary
+### **URL**: `/dictionary/lookup`
+- **Method**: `POST`
+- **Description**: Returns equivalent words for the source term in the target language.
+- **Parameters**:
+
+| Parameter | Type | Description |Required? |
+|---------------|--------|------------------------------------------------------------------------------------------------------------------|----------|
+| `text` | string | Specifies the language of the input text. Find which languages are available to translate from by looking up supported languages using the translation scope. If the `from` parameter is not specified, automatic language detection is applied to determine the source language. | Yes |
+| `toLanguage` | string | Specifies the language of the output text. The target language must be one of the supported languages included in the translation scope. For example, use `to=de` to translate to German. It is possible to translate to multiple languages simultaneously by repeating the parameter in the query string. For example, use `to=de&to=it` to translate to German and Italian. | Yes |
+| `fromLanguage`| string | Specifies the language of the input text. Find which languages are available to translate from by looking up supported languages using the translation scope. If the `from` parameter is not specified, automatic language detection is applied to determine the source language. | Yes |
+
+**Example Request:**
+- **Params:**
+
+| Key           | Value  | Language           |
+|---------------|--------|--------------------|
+| `fromLanguage` | `es`| Spanish  |
+| `toLanguage`  | `en`| English   |
+
+ 
+- **Body** (raw JSON):
+```json
+{
+"text":"Hola"
 }
 
 ```
 
 **Example Response:**
 ```json
-{
-"text":"how are you"
-}
-
-### 4. Dictionary Lookup
-- **URL**: `/dictionary/lookup`
-- **Method**: `POST`
-- **Description**: Returns equivalent words for the source term in the target language.
-- **Parameters**:
-
-| Parameter | Type | Description |
-Required |
-|---------------|--------|-----------------------------------------------------------------------------------------------------
--------------|----------|
-| `term` | string | The term to look up in the dictionary.
-| Yes |
-| `toLanguage` | string | Specifies the language of the output text. The target language must be one of the
-supported languages included in the translation scope. For example, use `to=de` to translate to German.
-It&#39;s possible to translate to multiple languages simultaneously by repeating the parameter in the query
-string. For example, use `to=de&amp;to=it` to translate to German and Italian. | Yes |
-
-- **Example Request** (Postman)
-- **Method**: POST
-- **URL**: `https://api.example.com/dictionary/lookup`
-- **Headers**:
-- `accept: application/json`
-- **Body** (raw JSON):
-```json
-{
-&quot;term&quot;: &quot;book&quot;,
-&quot;toLanguage&quot;: &quot;de&quot;
-}
-
+[
+    {
+        "normalizedSource": "hola",
+        "displaySource": "hola",
+        "translations": [
+            {
+                "normalizedTarget": "hi",
+                "displayTarget": "hi",
+                "posTag": "OTHER",
+                "confidence": 0.662,
+                "prefixWord": "",
+                "backTranslations": [
+                    {
+                        "normalizedText": "hola",
+                        "displayText": "hola",
+                        "numExamples": 1,
+                        "frequencyCount": 9685
+                    }
+                ]
+            },
+            {
+                "normalizedTarget": "hey",
+                "displayTarget": "hey",
+                "posTag": "OTHER",
+                "confidence": 0.3179,
+                "prefixWord": "",
+                "backTranslations": [
+                    {
+                        "normalizedText": "oye",
+                        "displayText": "oye",
+                        "numExamples": 1,
+                        "frequencyCount": 26810
+                    },
+                    {
+                        "normalizedText": "hola",
+                        "displayText": "hola",
+                        "numExamples": 1,
+                        "frequencyCount": 4650
+                    },
+                    {
+                        "normalizedText": "mira",
+                        "displayText": "mira",
+                        "numExamples": 1,
+                        "frequencyCount": 972
+                    }
+                ]
+            },
+            {
+                "normalizedTarget": "yo",
+                "displayTarget": "yo",
+                "posTag": "OTHER",
+                "confidence": 0.0104,
+                "prefixWord": "",
+                "backTranslations": [
+                    {
+                        "normalizedText": "oye",
+                        "displayText": "oye",
+                        "numExamples": 1,
+                        "frequencyCount": 891
+                    },
+                    {
+                        "normalizedText": "hola",
+                        "displayText": "hola",
+                        "numExamples": 1,
+                        "frequencyCount": 152
+                    },
+                    {
+                        "normalizedText": "che",
+                        "displayText": "che",
+                        "numExamples": 1,
+                        "frequencyCount": 21
+                    }
+                ]
+            },
+            {
+                "normalizedTarget": "howdy",
+                "displayTarget": "howdy",
+                "posTag": "OTHER",
+                "confidence": 0.0097,
+                "prefixWord": "",
+                "backTranslations": [
+                    {
+                        "normalizedText": "hola",
+                        "displayText": "hola",
+                        "numExamples": 0,
+                        "frequencyCount": 142
+                    }
+                ]
+            }
+        ]
+    }
+]
 ```
-- **Example Response**
-json { &quot;equivalents&quot;: [ &quot;Buch&quot;, &quot;Heft&quot; ] }
-## Authentication
-No authentication is needed.
 
 ## Error Handling
 
