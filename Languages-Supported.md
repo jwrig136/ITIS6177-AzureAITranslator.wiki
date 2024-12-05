@@ -2,7 +2,7 @@ Translation - Cloud: Cloud translation is available in all languages for the Tra
 
 Auto Language Detection: Automatically detect the language of the source text while using Text Translation or Document Translation.
 
-Dictionary: To display alternative translations from or to English and examples of words in context, use the [Dictionary Lookup](https://learn.microsoft.com/en-us/azure/ai-services/translator/reference/v3-0-dictionary-lookup) operations from the Text Translation feature.
+Dictionary: To display alternative translations from or to English and examples of words in context, use the [Dictionary Lookup](https://github.com/jwrig136/ITIS6177-AzureAITranslator/wiki/Requests-Guide#dictionary) operations from the Text Translation feature.
 
 | Language | Language code | Cloud – Text Translation | Auto Language Detection | Dictionary |
 | --- | --- | --- | --- | --- |
