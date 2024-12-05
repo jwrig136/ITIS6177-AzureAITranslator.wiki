@@ -50,7 +50,7 @@ No authentication is needed.
 
 | Parameter | Type | Description |Required? |
 |---------------|--------|------------------------------------------------------------------------------------------------------------------|----------|
-| `text` | string | Specifies the language of the input text. Find which languages are available to translate from by looking up supported languages using the translation scope. If the `from` parameter is not specified, automatic language detection is applied to determine the source language. | Yes |
+| `text` | string | The string to translate. | Yes |
 
 
 **Example Request:**
@@ -93,8 +93,8 @@ No authentication is needed.
 
 | Parameter | Type | Description |Required? |
 |---------------|--------|------------------------------------------------------------------------------------------------------------------|----------|
-| `text` | string | Specifies the language of the input text. Find which languages are available to translate from by looking up supported languages using the translation scope. If the `from` parameter is not specified, automatic language detection is applied to determine the source language. | Yes |
-| `toLanguage` | string | Specifies the language of the output text. The target language must be one of the supported languages included in the translation scope. For example, use `to=de` to translate to German. It is possible to translate to multiple languages simultaneously by repeating the parameter in the query string. For example, use `to=de&to=it` to translate to German and Italian. | Yes |
+| `text` | string | The string to translate. | Yes |
+| `toLanguage` | string | Specifies the language of the output text. The target language must be one of the supported languages included in the translation scope. For example, use `de` to translate to German. It is possible to translate to multiple languages simultaneously by putting a comma between language codes. For example, use `de,it` to translate to German and Italian. | Yes |
 | `fromLanguage`| string | Specifies the language of the input text. Find which languages are available to translate from by looking up supported languages using the translation scope. If the `from` parameter is not specified, automatic language detection is applied to determine the source language. | No |
 
 **Example Request:**
@@ -158,8 +158,8 @@ The ```detectedLanguage``` property is only present in the result object when la
 
 | Parameter | Type | Description |Required? |
 |---------------|--------|------------------------------------------------------------------------------------------------------------------|----------|
-| `text` | string | Specifies the language of the input text. Find which languages are available to translate from by looking up supported languages using the translation scope. If the `from` parameter is not specified, automatic language detection is applied to determine the source language. | Yes |
-| `toLanguage` | string | Specifies the language of the output text. The target language must be one of the supported languages included in the translation scope. For example, use `to=de` to translate to German. It is possible to translate to multiple languages simultaneously by repeating the parameter in the query string. For example, use `to=de&to=it` to translate to German and Italian. | Yes |
+| `text` | string | The string to translate. Only one word at a time. | Yes |
+| `toLanguage` | string | Specifies the language of the output text. The target language must be one of the supported languages included in the translation scope. For example, use `de` to translate to German. It is possible to translate to multiple languages simultaneously by putting a comma between language codes. For example, use `de,it` to translate to German and Italian. | Yes |
 | `fromLanguage`| string | Specifies the language of the input text. Find which languages are available to translate from by looking up supported languages using the translation scope. If the `from` parameter is not specified, automatic language detection is applied to determine the source language. | Yes |
 
 **Example Request:**
