@@ -3,6 +3,8 @@ API URL: http://68.183.139.171:3000
 
 Swagger UI: http://68.183.139.171:3000/docs
 
+**Note**: Example requests and responses are best suited for Postman
+
 ## Language
 ### **URL**: `/languages`
 - **Description**: Returns available languages for the Translate operation of Text Translation.
@@ -26,66 +28,77 @@ Swagger UI: http://68.183.139.171:3000/docs
 }
 ```
 
-View all languages supported
+[View all languages supported](https://github.com/jwrig136/ITIS6177-AzureAITranslator/wiki/Languages-Supported)
+
 
 ## Text Translation
-- **URL**: `/detect`
+### **URL**: `/detect`
+- **Description**: Returns the source language code and a boolean variable denoting whether the detected language is supported for text translation and transliteration.
 - **Method**: `POST`
-- **Description**: Returns the source language code and a boolean variable denoting whether the
-detected language is supported for text translation and transliteration.
 - **Parameters**:
 
-| Parameter | Type | Description |Required |
+| Parameter | Type | Description |Required? |
 |---------------|--------|------------------------------------------------------------------------------------------------------------------|----------|
-| `toLanguage` | string | Specifies the language of the output text. The target language must be one of the
-supported languages included in the translation scope. For example, use `to=de` to translate to German.
-It&#39;s possible to translate to multiple languages simultaneously by repeating the parameter in the query
-string. For example, use `to=de&amp;to=it` to translate to German and Italian. | Yes |
-| `fromLanguage`| string | Specifies the language of the input text. Find which languages are available to
-translate from by looking up supported languages using the translation scope. If the `from` parameter isn&#39;t
-specified, automatic language detection is applied to determine the source language. | No |
+| `text` | string | Specifies the language of the input text. Find which languages are available to translate from by looking up supported languages using the translation scope. If the `from` parameter is not specified, automatic language detection is applied to determine the source language. | Yes |
 
-- **Example Request** (Postman)
-- **Method**: POST
-- **URL**: `https://api.example.com/detect`
-- **Headers**:
-- `accept: application/json`
+
+**Example Request:**
+ 
 - **Body** (raw JSON):
 ```json
 {
-"term":"book"
+"text":"Hola mi amor"
 }
 
 ```
-- **Example Response**
-json { &quot;language&quot;: &quot;en&quot;, &quot;isTranslationSupported&quot;: true }
+
+**Example Response:**
+```json
+[
+    {
+        "isTranslationSupported": true,
+        "isTransliterationSupported": false,
+        "language": "es",
+        "score": 1
+    }
+]
+```
+
 ### 3. Translate Text
 - **URL**: `/translate`
 - **Method**: `POST`
 - **Description**: Translate specified source language text into the target language text.
 - **Parameters**:
 
-| Parameter | Type | Description | Required |
+| Parameter | Type | Description |Required? |
 |---------------|--------|------------------------------------------------------------------------------------------------------------------|----------|
-| `text` | string | The text to be translated. | Yes | `toLanguage` | string | Specifies the language of the output text. The target language must be one of the supported languages included in the translation scope. For example, use `to=de` to translate to German. It&#39;s possible to translate to multiple languages simultaneously by repeating the parameter in the query string. For example, use `to=de&amp;to=it` to translate to German and Italian. | Yes |
-| `fromLanguage`| string | Specifies the language of the input text. Find which languages are available to translate from by looking up supported languages using the translation scope. If the `from` parameter isn&#39;t specified, automatic language detection is applied to determine the source language. | No |
-| `toLanguage`| string | Specifies the language of the input text. Find which languages are available to translate from by looking up supported languages using the translation scope. If the `from` parameter isn&#39;t specified, automatic language detection is applied to determine the source language. | Yes |
+| `text` | string | Specifies the language of the input text. Find which languages are available to translate from by looking up supported languages using the translation scope. If the `from` parameter is not specified, automatic language detection is applied to determine the source language. | Yes |
+| `toLanguage` | string | Specifies the language of the output text. The target language must be one of the supported languages included in the translation scope. For example, use `to=de` to translate to German. It is possible to translate to multiple languages simultaneously by repeating the parameter in the query string. For example, use `to=de&to=it` to translate to German and Italian. | Yes |
+| `fromLanguage`| string | Specifies the language of the input text. Find which languages are available to translate from by looking up supported languages using the translation scope. If the `from` parameter is not specified, automatic language detection is applied to determine the source language. | No |
 
-- **Example Request** (Postman)
-- **Method**: POST
-- **URL**: `https://api.example.com/translate`
-- **Headers**:
-- `accept: application/json`
+**Example Request:**
+- **Params:**
+
+| Key           | Value  | Language           |
+|---------------|--------|--------------------|
+| `fromLanguage`| 'en'   | English            |
+| `toLanguage`  | 'es,sv`| Spanish & Swedish  |
+
+ 
 - **Body** (raw JSON):
 ```json
 {
-&quot;text&quot;: &quot;Hello&quot;,
-&quot;toLanguage&quot;: &quot;de&quot;
-
+"text":"how are you"
 }
+
 ```
-- **Example Response**
-json { &quot;translatedText&quot;: &quot;Hallo&quot; }
+
+**Example Response:**
+```json
+{
+"text":"how are you"
+}
+
 ### 4. Dictionary Lookup
 - **URL**: `/dictionary/lookup`
 - **Method**: `POST`
